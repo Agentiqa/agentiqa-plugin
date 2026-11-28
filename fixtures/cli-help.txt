@@ -8,7 +8,7 @@ Usage:
   agentiqa plan <list | get <id> | save --file <path> | delete <id> --yes> [--if-exists] [--json]
   agentiqa runs <get <plan-id | run-id | run-url> | wait <run-id | run-url>> [--limit <n>] [--timeout <sec>] [--steps] [--json]
   agentiqa labels <list | create <name> | update <id> | delete <id>> [--name <name>] [--color <#rrggbb>] [--json]
-  agentiqa review <--head <sha> --batch <id[,id]> | --head <sha> --dry-run [--since <sha>] [--plans-file <plans.json>] | --evidence <bundle.json> --dry-run | collect --head <sha> --batch <id[,id]> --out <file> | check [--batch <id|latest>] [--head <sha>] | list | show <proposalId> | approve <proposalId> --revision <n> [--accept-weakening] | reject <proposalId> | trace <trace.json|->> [--json]
+  agentiqa review <--head <sha> --batch <id[,id]> | --head <sha> --dry-run [--since <sha>] [--plans-file <plans.json>] | --evidence <bundle.json> --dry-run | collect --head <sha> --batch <id[,id]> --out <file> | check [--batch <id|latest>] [--head <sha>] | list | show <proposalId> | issues | issue <issueId> | approve <proposalId> --revision <n> [--accept-weakening] | reject <proposalId> | trace <trace.json|->> [--json]
   agentiqa login [--api-url <url>] [--no-browser]
   agentiqa logout
   agentiqa whoami
@@ -247,9 +247,10 @@ Review flags:
                              it holds: --dry-run). `review check --batch <id|latest>`: check
                              that batch (`latest`: the newest finished batch of the project
                              that holds a run).
-  --project <id|name>        Project of the batch. Overrides AGENTIQA_PROJECT_ID and the
-                             project remembered by `agentiqa project use`; a service key is
-                             already scoped to one project.
+  --project <id|name>        Project of the batch, or the project `review list`, `review
+                             issues` and `review issue` read. Overrides AGENTIQA_PROJECT_ID
+                             and the project remembered by `agentiqa project use`; a service
+                             key is already scoped to one project.
   --repo <owner/name>        Repository the review is recorded under, and whose pull
                              requests it reads when GITHUB_TOKEN is set. Default:
                              GITHUB_REPOSITORY, else the `origin` remote of --repo-path.
@@ -358,7 +359,12 @@ Review flags:
                              `bundle` (collect) / `setupCheck` (check: one line per
                              prerequisite, each ok / missing / unchecked; exit 0 all ok, 2
                              one missing, 3 one not checked) / `proposals` (list) /
-                             `proposal` + `diff` (show) / `proposal` + `plan` (approve) /
+                             `proposal` + `diff` (show) / `issues` (issues: the open issues
+                             a review filed, each with its plan, step, run and suspected
+                             commits) / `issue` + `where` + `run` + `outcome` +
+                             `suspectedCommits` + `expected` + `seen` + `missing` (issue:
+                             one of them in full; a plan or run that is gone is null and
+                             named in `missing`) / `proposal` + `plan` (approve) /
                              `proposal` (reject) / `source` + `trace` (trace). approve and
                              reject refuse AGENTIQA_SERVICE_KEY with
                              `service_key_cannot_approve` (exit 2) before any request.

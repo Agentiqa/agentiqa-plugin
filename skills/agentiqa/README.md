@@ -2,7 +2,7 @@
 
 A user-facing [agent skill](https://docs.agentiqa.com/docs/agent-skill) that teaches
 an AI coding agent (Claude Code and compatible agents) how to drive
-[Agentiqa](https://agentiqa.com) — the AI QA agent for web apps — across all four
+[Agentiqa](https://agentiqa.com?utm_source=github&utm_medium=readme&utm_campaign=plugin&utm_content=home) — the AI QA agent for web apps — across all four
 surfaces: the CLI, the web app, the desktop app, and the GitHub Action. That
 includes choosing the project the work lands in — create, switch, inspect, retarget —
 the interactive plan-authoring loop: explore, review the draft in chat, save on

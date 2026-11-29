@@ -12,7 +12,7 @@ Use it from a coding agent (Claude Code, Cursor, Codex), from a terminal, or as 
 - **Pro ($39/month):** higher run limits and full cloud access.
 - **Teams and businesses:** on request. Mobile testing available on request.
 
-See [pricing](https://agentiqa.com/en/pricing).
+See [pricing](https://agentiqa.com/en/pricing?utm_source=github&utm_medium=readme&utm_campaign=plugin&utm_content=pricing).
 
 ## What it finds
 
@@ -23,7 +23,7 @@ See [pricing](https://agentiqa.com/en/pricing).
 
 Each issue includes severity, category, confidence score, and step-by-step reproduction instructions.
 
-[Learn more](https://agentiqa.com/en)
+[Learn more](https://agentiqa.com/en?utm_source=github&utm_medium=readme&utm_campaign=plugin&utm_content=learn-more)
 
 ## Install
 
@@ -87,7 +87,7 @@ Run saved test plans non-interactively with a service key — drop into any buil
 AGENTIQA_SERVICE_KEY=sk_… agentiqa run --label-ids regression
 ```
 
-The Test Plans page in the [Agentiqa app](https://agentiqa.com) has a **CLI** button that builds the exact one-liner for the plans you select. See [`docs/ci-quickstart.md`](docs/ci-quickstart.md) for the full walkthrough.
+The Test Plans page in the [Agentiqa app](https://agentiqa.com?utm_source=github&utm_medium=readme&utm_campaign=plugin&utm_content=home) has a **CLI** button that builds the exact one-liner for the plans you select. See [`docs/ci-quickstart.md`](docs/ci-quickstart.md) for the full walkthrough.
 
 ## Setup details
 
@@ -103,5 +103,5 @@ Without ffmpeg, tests still work — screenshots are saved as fallback.
 
 ## Links
 
-- [Agentiqa](https://agentiqa.com)
+- [Agentiqa](https://agentiqa.com?utm_source=github&utm_medium=readme&utm_campaign=plugin&utm_content=home)
 - [CLI on npm](https://www.npmjs.com/package/agentiqa)

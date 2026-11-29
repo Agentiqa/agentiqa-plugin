@@ -72,6 +72,6 @@ Without ffmpeg, tests still work — screenshots are saved as fallback.
 
 ## Links
 
-- [Agentiqa](https://agentiqa.com)
+- [Agentiqa](https://agentiqa.com?utm_source=github&utm_medium=readme&utm_campaign=plugin&utm_content=home)
 - [CLI on npm](https://www.npmjs.com/package/agentiqa)
 - [Plugin repo](https://github.com/Agentiqa/agentiqa-plugin)

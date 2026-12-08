@@ -2,9 +2,14 @@
 
 Agentiqa for your coding agent: test what it builds before you ship. Free with Community Edition.
 
-Agentiqa is an AI Quality System. This plugin brings the Agentiqa CLI into Claude Code, Cursor and Codex: an AI agent tests your web app like a real user and reports bugs with reproduction steps, screenshots, and video when ffmpeg is available. Save the checks that matter as test plans and re-run them before each release.
+Agentiqa is an AI Quality System for production AI agents and web apps. This plugin brings the Agentiqa CLI into Claude Code, Cursor and Codex: an AI agent tests your web app like a real user, can call your API endpoints with the same login session, and reports bugs with reproduction steps, screenshots, and video when ffmpeg is available. Save the checks that matter as test plans and re-run them before each release.
 
 Use it from a coding agent (Claude Code, Cursor, Codex) or from a terminal: `npx -y agentiqa@latest`
+
+## What it tests
+
+- **Web apps:** `agentiqa explore` opens your app in a real browser and works through it like a user; `agentiqa run` re-runs your saved test plans.
+- **APIs behind the app:** during a test, the agent can send HTTP requests to your endpoints with the browser's login session, to set up test data or to check what the API holds after a UI action.
 
 ## Plans
 
@@ -20,6 +25,7 @@ See [pricing](https://agentiqa.com/en/pricing?utm_source=github&utm_medium=readm
 - Logical bugs (broken validation, stale state, wrong behavior)
 - UX issues (confusing flows, missing feedback)
 - Accessibility problems
+- Failed API requests during a UI flow
 
 Each issue includes severity, category, confidence score, and step-by-step reproduction instructions.
 

@@ -14,7 +14,7 @@
   "hooks": "./hooks/hooks-codex.json",
   "interface": {
     "displayName": "Agentiqa",
-    "shortDescription": "AI testing agent that finds bugs by exploring your app like a real user",
+    "shortDescription": "AI testing agent that finds bugs in your web app and its API calls by using it like a real user",
     "category": "Testing",
     "logo": "./assets/logo.svg"
   }

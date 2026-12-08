@@ -2,15 +2,15 @@
 
 Agentiqa for your coding agent: test what it builds before you ship. Free with Community Edition.
 
-Agentiqa is the independent quality gate for vertical AI agents. This plugin brings it into Claude Code, Cursor and Codex: an AI agent tests your app like a real user and reports bugs with reproduction steps and media artifacts (screenshots, video when ffmpeg is available). Save what matters as test plans and run them as gates in CI.
+Agentiqa is an AI Quality System. This plugin brings the Agentiqa CLI into Claude Code, Cursor and Codex: an AI agent tests your web app like a real user and reports bugs with reproduction steps, screenshots, and video when ffmpeg is available. Save the checks that matter as test plans and re-run them before each release.
 
-Use it from a coding agent (Claude Code, Cursor, Codex), from a terminal, or as a CI step.
+Use it from a coding agent (Claude Code, Cursor, Codex) or from a terminal: `npx -y agentiqa@latest`
 
 ## Plans
 
-- **Community Edition (free):** 20 runs a month on Agentiqa's cloud, then run locally in the Desktop app. No credit card.
-- **Pro ($39/month):** higher run limits and full cloud access.
-- **Teams and businesses:** on request. Mobile testing available on request.
+- **Community (free):** 20 runs a month.
+- **Pro ($39/month):** more runs a month.
+- **Teams and businesses:** on request.
 
 See [pricing](https://agentiqa.com/en/pricing?utm_source=github&utm_medium=readme&utm_campaign=plugin&utm_content=pricing).
 
@@ -49,9 +49,11 @@ codex plugin marketplace add Agentiqa/agentiqa-plugin
 ### Other / Terminal
 
 ```bash
-npm install -g agentiqa
-agentiqa login
+npx -y agentiqa@latest login
+npx -y agentiqa@latest explore "Test the signup flow" --url http://localhost:3000
 ```
+
+Or install it globally: `npm install -g agentiqa`
 
 ## Example
 
@@ -69,7 +71,7 @@ Fixed, enumerated, or repeatable checks (and regression re-checks) run `agentiqa
 
 > "Re-run my checkout regression plan against http://localhost:3000"
 
-> "Verify these steps: log in, add the Pro plan to the cart, check the total is $19"
+> "Verify these steps: log in, add the Pro plan to the cart, check the cart shows it"
 
 The skill runs the command in the background and presents results when done:
 
@@ -79,15 +81,20 @@ Verdict: ship
 Artifacts: /tmp/agentiqa-abc123 (12 screenshots)
 ```
 
-### CI
+### Re-run saved plans
 
-Run saved test plans non-interactively with a service key — drop into any build step:
+Re-run the test plans you saved, picked by label, then read the verdicts:
 
 ```bash
-AGENTIQA_SERVICE_KEY=sk_… agentiqa run --label-ids regression
+agentiqa run --label-ids regression
+agentiqa runs get <plan-id>
 ```
 
-The Test Plans page in the [Agentiqa app](https://agentiqa.com?utm_source=github&utm_medium=readme&utm_campaign=plugin&utm_content=home) has a **CLI** button that builds the exact one-liner for the plans you select. See [`docs/ci-quickstart.md`](docs/ci-quickstart.md) for the full walkthrough.
+In the [Agentiqa app](https://agentiqa.com?utm_source=github&utm_medium=readme&utm_campaign=plugin&utm_content=home), open **Run from CLI** for a project, tick the labels you want, and copy the generated command.
+
+### Review results
+
+After a run, `agentiqa review` shows what AI Quality Manager found. You approve or reject each item.
 
 ## Setup details
 
@@ -105,3 +112,4 @@ Without ffmpeg, tests still work — screenshots are saved as fallback.
 
 - [Agentiqa](https://agentiqa.com?utm_source=github&utm_medium=readme&utm_campaign=plugin&utm_content=home)
 - [CLI on npm](https://www.npmjs.com/package/agentiqa)
+- [CLI docs](https://docs.agentiqa.com/docs/cli)

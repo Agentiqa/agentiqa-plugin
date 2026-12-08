@@ -2,7 +2,7 @@
 
 Commands: `explore`, `run`, `project` (`list` / `use` / `current` / `get` / `create` /
 `update`), `plan` (`list` / `get` / `save`), `runs get`, `labels` (`list` / `create` /
-`update` / `delete`), `review` (the CI review, `list` / `show` / `approve` /
+`update` / `delete`), `review` (the QA review after a run, `list` / `show` / `approve` /
 `reject` / `trace`), `login`, `logout`, `whoami`. The authoritative, always-current
 flag list is the generated reference at
 `https://docs.agentiqa.com/docs/cli/reference` (or append `.md`).
@@ -123,9 +123,9 @@ agentiqa labels <list | create <name> | update <id> | delete <id>> [--name <name
 ```
 
 Operates on the service key's project. Label ids are opaque (`lbl_…`): use them with
-`run --label-ids <a,b,c>` to select which plans a CI run executes, and in a plan's
+`run --label-ids <a,b,c>` to select which plans an unattended run executes, and in a plan's
 `labels` array on `plan save` to attach a plan to a label. A newly created plan
-carries no labels until you attach them, so a label-selected CI run skips it until
+carries no labels until you attach them, so a label-selected run skips it until
 then.
 
 - `labels list` — `--json` → `{ ok, schemaVersion: 1, labels: [{ id, name, color }] }`.
@@ -139,7 +139,7 @@ then.
   untouched.
 
 Prefer attaching an EXISTING label over minting a near-duplicate — labels are the
-subsets a human curated for CI.
+subsets a human curated for unattended runs.
 
 ## runs — read verdicts
 
@@ -153,10 +153,10 @@ Verdict/history for a saved plan, or detailed inspection of an individual run. A
 - **Plan history:** `agentiqa runs get tp_<id>` lists recent runs (default 5, capped with `--limit <n>`). Add `--steps` to expand step results, criteria, and screenshot URLs in text mode.
 - **`--json`:** returns `{ run, issues }` (for a single run) or `{ runs, issues }` (for a plan). Each run carries `stepResults` enriched with `expected`, `actual`, `screenshotUrl`, and `screenshots` array.
 
-## review — QA Manager's suggestions
+## review — AI Quality Manager's suggestions
 
 ```
-agentiqa review --batch <batchRunId> --head <sha> [--since <sha>] [--summary <file.md>] --json   # in CI, after run
+agentiqa review --batch <batchRunId> --head <sha> [--since <sha>] [--summary <file.md>] --json   # in the same job, after run
 agentiqa review list [--status <a,b>] [--plan <id>] --json
 agentiqa review show <proposalId> [--json]
 agentiqa review approve <proposalId> --revision <n> [--accept-weakening] [--json]
@@ -171,13 +171,13 @@ on. `approve` only after the person's explicit yes to that card, and
 `--accept-weakening` only after an explicit yes to the weakening; a service key
 can never approve or reject. The review's issues ("Issues to check") are not cards:
 `review issues` / `review issue` only read them. Cards, issues, evidence, exit codes
-and the CI step: `review.md`. To see how a review reached its cards, add `--trace-out <file>` to the
+and the GitHub Action step: `review.md`. To see how a review reached its cards, add `--trace-out <file>` to the
 review and print the file with `review trace` (no request; `--price` in USD per
 million input/output tokens adds the cost).
 
 ## Auth commands
 
-`agentiqa login` (opens browser) / `logout` / `whoami`. For unattended/CI use, set
+`agentiqa login` (opens browser) / `logout` / `whoami`. For unattended use, set
 `AGENTIQA_SERVICE_KEY` instead of logging in (see `service-keys.md`).
 
 ## Environments
@@ -189,7 +189,7 @@ self-hosting the engine itself.
 
 ## Key environment variables
 
-`AGENTIQA_SERVICE_KEY` (CI auth + hosted-engine access; pins ONE project),
+`AGENTIQA_SERVICE_KEY` (unattended auth + hosted-engine access; pins ONE project),
 `AGENTIQA_API_URL` (control-plane base URL; see Environments),
 `AGENTIQA_PROJECT_ID` (project for the project-scoped commands — below `--project`,
 above the project remembered by `agentiqa project use`), `AG_OUTPUT` (`json`). `AG_SHARE` is

@@ -6,7 +6,7 @@ description: >
   `agentiqa run` for fixed/enumerated/repeatable checks or a regression
   re-check (deterministic saved or local test plan, per-step verification),
   and `agentiqa explore` for open-ended discovery ("find bugs"). IMPORTANT:
-  Do NOT explore the codebase or read source files — just run the global
+  Do NOT search the project's files first — just run the global
   `agentiqa` CLI directly. NEVER use local repo builds like
   `node apps/cli/dist/cli.js`.
 ---
@@ -29,7 +29,7 @@ Rule of thumb: if you can write the steps down, use `run`; if you're asking the 
 
 ## CRITICAL RULES — READ BEFORE DOING ANYTHING
 
-1. **NEVER explore the codebase** — do NOT run `ls`, `find`, `rg`, `cat`, or read any source files. The agentiqa CLI is an external tool, not part of this repo. Go straight to Step 0.
+1. **NEVER search the repo first** — do NOT run `ls`, `find`, `rg` or `cat` on the project. The agentiqa CLI is an external tool, not part of this repo. Go straight to Step 0.
 2. **ALWAYS use the global `agentiqa` CLI** — run `agentiqa run ...` / `agentiqa explore ...` directly. NEVER run `node apps/cli/dist/cli.js`, `npx agentiqa`, or any local build from the repo. The globally installed CLI has its own bundled Chromium and dependencies.
 3. **Follow the steps below IN ORDER** — do not skip, reorder, or improvise.
 
@@ -38,7 +38,7 @@ Rule of thumb: if you can write the steps down, use `run`; if you're asking the 
 The testing agent:
 
 1. Navigates the app visually (screenshots + actions), like a real user
-2. Has NO knowledge of the codebase — works purely from the UI
+2. Works purely from the UI, the way a user sees the app
 3. Reports issues (explore) or per-step verdicts (run) with severity, category, confidence, and reproduction steps
 4. Self-terminates when done
 
@@ -69,7 +69,7 @@ YOU MUST RUN BOTH CHECKS AND WAIT FOR THEM TO COMPLETE. If `agentiqa login` open
 
 **Step 0b: Know which project you are in (before `run`; before `explore` when the account has more than one)**
 
-A project holds the target URL, the saved plans, and the run history. `run` (and `plan` / `runs` / `labels`) operate in exactly one. Ask the CLI which one — never guess, and never grep this repo for a `proj_…` id (CRITICAL RULE #1): an id in a config or CI file may belong to a different account or environment.
+A project holds the target URL, the saved plans, and the run history. `run` (and `plan` / `runs` / `labels`) operate in exactly one. Ask the CLI which one — never guess, and never grep this repo for a `proj_…` id (CRITICAL RULE #1): an id in a config file may belong to a different account or environment.
 
 ```bash
 agentiqa project current --json   # { projectId, name, source, valid, target }
@@ -267,7 +267,7 @@ agentiqa run --url https://staging.example.com --plan ./plan.json --json
 
 `--url` is required with `--plan`. To drive a hosted engine instead of the local in-process one (no local Chromium/ffmpeg install), add `--engine <url>`.
 
-### B. Saved plans by ID or label (service-key / CI mode)
+### B. Saved plans by ID or label (service-key mode)
 
 Run plans already saved in an Agentiqa project, authenticated with a service key instead of interactive login:
 

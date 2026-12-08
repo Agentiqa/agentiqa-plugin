@@ -1,4 +1,4 @@
-# Run from CI — quick-start
+# Run saved test plans from a terminal — quick start
 
 Run your saved Agentiqa test plans from a terminal in one command. The
 Agentiqa app builds the command for you, mints a service key, and

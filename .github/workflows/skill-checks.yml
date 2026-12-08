@@ -50,7 +50,7 @@ jobs:
           for f in cli-requirements.json marketplace.json .claude-plugin/plugin.json \
                    .claude-plugin/marketplace.json .codex-plugin/plugin.json \
                    .cursor-plugin/plugin.json hooks/hooks.json hooks/hooks-codex.json \
-                   hooks/hooks-cursor.json; do
+                   hooks/hooks-cursor.json .antigravity-plugin/plugin.json; do
             node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" && echo "ok: $f"
           done
 

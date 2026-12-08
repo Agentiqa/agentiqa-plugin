@@ -11,7 +11,7 @@
   ],
   "minCliVersion": "1.1.128",
   "minCliVersionPlaceholder": false,
-  "minCliVersionReason": "Released 2026-11-17 as agentiqa@1.1.128 (npm latest). Adds `review issues` and `review issue <issueId>` (the issues QA Manager files, readable by an agent), which the agentiqa skill now documents in SKILL.md, references/review.md and references/cli.md.",
+  "minCliVersionReason": "Released 2026-11-17 as agentiqa@1.1.128 (npm latest). Adds `review issues` and `review issue <issueId>` (the issues AI Quality Manager files, readable by an agent), which the agentiqa skill now documents in SKILL.md, references/review.md and references/cli.md.",
   "helpSnapshot": {
     "path": "fixtures/cli-help.txt",
     "source": "Published agentiqa@1.1.128 --help (Agentiqa/agentiqa hotfix #4082, merge 9fb435b07).",

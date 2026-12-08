@@ -244,7 +244,7 @@ same "agent proposes, user curates" model.
   entry in the `plan save` response's `lintWarnings` — treat it as a **failed
   attach**, not a soft note: fix the id and re-save.
 
-## QA review suggestions (QA Manager)
+## QA review suggestions (AI Quality Manager)
 
 AI Quality Manager reviews a run **after** it finished (`agentiqa review --batch
 <batchRunId> --head <deployed sha>`, in the same job). It reads what changed in the

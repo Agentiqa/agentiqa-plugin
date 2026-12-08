@@ -1,4 +1,4 @@
-# Agentiqa QA review suggestions (QA Manager)
+# Agentiqa QA review suggestions (AI Quality Manager)
 
 AI Quality Manager reviews a run **after** it finished. In the same job,
 `agentiqa review --batch <batchRunId> --head <deployed sha>` reads what changed in

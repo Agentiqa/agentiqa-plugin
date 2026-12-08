@@ -127,7 +127,7 @@ Read `project.id` out of the envelope and use it for everything that follows:
 PROJECT_ID=$(agentiqa project create --url https://staging.shop.dev --name shop-staging --json | jq -r .project.id)
 ```
 
-## Create idempotently (the CI / retry case)
+## Create idempotently (the unattended / retry case)
 
 Names are unique per owner, case-insensitively. A second `create` with the same name
 is a **conflict, never a silent rename** (there is no `-2` suffixing).
@@ -239,7 +239,7 @@ The review instructions (`--review-instructions <file|->`, `--review-cards <kind
 may change them, with a person's login. A flag you omit keeps the stored value.
 See `references/review.md` for what they do.
 
-## Under a service key (CI)
+## Under a service key (unattended)
 
 `AGENTIQA_SERVICE_KEY` is scoped to exactly ONE project, so the whole selection
 question is already answered:
@@ -253,7 +253,7 @@ question is already answered:
 - `project get` / `update` on any project other than the key's exit 2
   `service_key_project_mismatch`.
 
-If the user asks you to create a project in CI, say what the blocker is (a service
+If the user asks you to create a project in an unattended run, say what is missing (a service
 key cannot create) and offer the two real paths: create it once from a logged-in
 machine, or have them run `agentiqa login`.
 
@@ -293,7 +293,7 @@ therefore present only when the server actually answered — the human table pri
    file, it does not exist. Unknown flags exit 2. There is no `--delete`,
    `--archive`, `--type`, or `--org` in wave 1.
 3. **Never grep the repo for a project id.** A `proj_…` found in a config file,
-   a lockfile, or a CI YAML may belong to another account or environment.
+   a lockfile, or a workflow file may belong to another account or environment.
    `agentiqa project list --json` is the only source of truth for what THIS account
    can reach.
 4. **Never create a project just because a command failed.** Read the error code

@@ -8,7 +8,7 @@ Needs Node.js 18+ (Node 20 recommended).
 # Ad-hoc: agent explores a URL and reports findings
 npx -y agentiqa@latest explore "Find bugs on this page" --url https://example.com
 
-# CI: replay saved plans on the hosted engine (deterministic pass/fail)
+# Unattended: replay saved plans on the hosted engine (deterministic pass/fail)
 AGENTIQA_SERVICE_KEY=sk_... npx -y agentiqa@latest run
 ```
 

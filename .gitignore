@@ -4,3 +4,4 @@ vscode/dist/
 vscode/*.vsix
 evals/results/
 .agentiqa-stub-log.jsonl
+dist-openai/

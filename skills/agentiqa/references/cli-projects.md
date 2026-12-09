@@ -198,7 +198,7 @@ agentiqa project use --clear                  # forget the remembered project
 
 `project use` stores ONE selection in `~/.agentiqa/config.json`, shared by every shell and every agent session on the machine. When several sessions run at once (parallel Claude Code sessions, a teammate's terminal, a background job), one session's `project use` silently retargets every other session's next `run`, `plan save` or `labels` call — a create-mode `plan save` then lands in the wrong project with no error.
 
-- Pass `--project <exact-id>` on every project-scoped command (`run`, `plan`, `runs`, `labels`, and the `project` resource verbs), or set `AGENTIQA_PROJECT_ID=<exact-id>` for the session. `--project` beats the env var; both beat `project use`.
+- Pass `--project <exact-id>` on every project-scoped command (`run`, `plan`, `runs`, `labels`, and the `project` resource verbs), or set `AGENTIQA_PROJECT_ID=<exact-id>` for the session. `--project` beats the env var; both beat `project use`. For `agentiqa run` only, in a directory that holds `.agentiqa/agent.json`, the project that file names beats `project use` (never `--project`, `AGENTIQA_PROJECT_ID` or a service key); `project current` does not show it.
 - Agent shells often do not keep an `export` from one command to the next. Prefer `--project` or an inline `AGENTIQA_PROJECT_ID=<id> agentiqa …` prefix over a one-time `export`.
 - With the env route, check before any write: `agentiqa project current --json` must report `"source": "env"`. `"stored"` means the env did not reach the command and the machine-wide selection — possibly another session's — is in charge.
 - Never run `project use` on your own initiative. Run it only when the user explicitly asks to change the machine's default project.

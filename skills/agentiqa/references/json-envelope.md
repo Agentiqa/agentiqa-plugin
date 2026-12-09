@@ -34,6 +34,10 @@ every document carries `"schemaVersion": 1` at the top level.
 - `outcome` is `"passed"` only when every plan passed, else `"failed"`.
 - Each `plans[]` entry has `title`, `outcome`, `durationSec`, `exitCode`, and an
   optional `summary`.
+- An entry for an agent project's run also carries `warningSteps` and
+  `unconfirmedChecks`: integers, 0 when none, counting the steps that ended
+  `warning` and the checks that are not confirmed. They are omitted on web runs and
+  when no verdict reached the CLI. They never change `outcome` or `exitCode`.
 - When artifacts are captured, an entry may also carry `runUrl`, `videoUrl`,
   `videoPath`, and `artifactDir`. Each is present **only** when available
   (omitted, never `null`).

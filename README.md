@@ -2,7 +2,7 @@
 
 Agentiqa for your coding agent: test what it builds before you ship. Free with Community Edition.
 
-Agentiqa is an AI Quality System for production AI agents and web apps. This plugin brings the Agentiqa CLI into Claude Code, Cursor and Codex: an AI agent tests your web app like a real user, can call your API endpoints with the same login session, and reports bugs with reproduction steps, screenshots, and video when ffmpeg is available. Save the checks that matter as test plans and re-run them before each release.
+Agentiqa is an AI Quality System for production AI agents and web apps. This plugin brings the Agentiqa CLI into Claude Code, Cursor and Codex: an AI agent tests your web app like a real user, can call your API endpoints with the same login session, and reports bugs with reproduction steps, screenshots, and video when ffmpeg is available. Save the checks that matter as test plans and re-run them before each release. It can also test an agent you built: give the agent a task, then check the files and folders it wrote.
 
 Use it from a coding agent (Claude Code, Cursor, Codex) or from a terminal: `npx -y agentiqa@latest`
 
@@ -10,8 +10,30 @@ Use it from a coding agent (Claude Code, Cursor, Codex) or from a terminal: `npx
 
 - **Web apps:** `agentiqa explore` opens your app in a real browser and works through it like a user; `agentiqa run` re-runs your saved test plans.
 - **APIs behind the app:** during a test, the agent can send HTTP requests to your endpoints with the browser's login session, to set up test data or to check what the API holds after a UI action.
+- **An agent you built:** `agentiqa agent connect` links a command that takes a task and writes files. A run gives it a task and checks what changed in the files and folders you name. See [Test an agent you built](#test-an-agent-you-built).
+
+## Test an agent you built
+
+An agent project tests an agent instead of a URL: a command that takes a task and writes files. You connect it from the CLI, on the machine where the agent runs.
+
+```bash
+npx -y agentiqa@latest login
+npx -y agentiqa@latest agent connect --talk "node agent.cjs {message}" --watch out
+```
+
+`node agent.cjs {message}` is the example agent from the guide. Put your own agent's command there, and the folder it writes to after `--watch`.
+
+Then write a plan as a JSON file, save it with `agentiqa plan save --file plan.json --project <project-id>`, and run it with `agentiqa run --project <project-id> --plan-id <plan-id>`. The app shows the project, its plans and its runs.
+
+Today, agent tests run from the CLI on the machine where your agent runs and check the files and folders your agent writes. The CLI side supports macOS and Linux; on Windows, use WSL.
+
+The agent's own reply is shown next to the result, as its claim, not as evidence. A check with nothing to observe is reported as "not confirmed".
+
+Step by step: [Test an agent: the guide](https://docs.agentiqa.com/docs/guides/agent-projects?utm_source=github&utm_medium=readme&utm_campaign=plugin&utm_content=agent-guide)
 
 ## Plans
+
+Start free with Community Edition: 20 runs a month, no credit card to sign up.
 
 - **Community (free):** 20 runs a month.
 - **Pro ($39/month):** more runs a month.
@@ -26,6 +48,7 @@ See [pricing](https://agentiqa.com/en/pricing?utm_source=github&utm_medium=readm
 - UX issues (confusing flows, missing feedback)
 - Accessibility problems
 - Failed API requests during a UI flow
+- For an agent you built: checks you write can look for a false "done", wrong data, duplicate writes and partial writes in the files it writes
 
 Each issue includes severity, category, confidence score, and step-by-step reproduction instructions.
 
@@ -79,6 +102,12 @@ Fixed, enumerated, or repeatable checks (and regression re-checks) run `agentiqa
 
 > "Verify these steps: log in, add the Pro plan to the cart, check the cart shows it"
 
+For an agent you built, ask for a plan; the assistant writes it with you and runs commands only when you ask:
+
+> "Write a plan for my agent project: it writes its answer to out/answer.txt"
+
+> "Connect my agent (`node agent.cjs {message}`, it writes to `out/`) as an Agentiqa agent project"
+
 The skill runs the command in the background and presents results when done:
 
 ```
@@ -117,5 +146,5 @@ Without ffmpeg, tests still work — screenshots are saved as fallback.
 ## Links
 
 - [Agentiqa](https://agentiqa.com?utm_source=github&utm_medium=readme&utm_campaign=plugin&utm_content=home)
-- [CLI on npm](https://www.npmjs.com/package/agentiqa)
 - [CLI docs](https://docs.agentiqa.com/docs/cli)
+- [Test an agent: the guide](https://docs.agentiqa.com/docs/guides/agent-projects)

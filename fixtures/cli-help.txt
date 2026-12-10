@@ -1,26 +1,28 @@
 Agentiqa CLI
-AI-powered testing for web apps.
+AI-powered testing for web apps and agents.
 
 Usage:
   agentiqa explore "<prompt>" [flags]
   agentiqa run [--project <id|name>] [flags]
   agentiqa project <list | use <id|name> | current | get <id|name> | create --url <url> | update <id|name> | permissions | files <verb> | memory <verb> | credentials <verb> | pool <verb>> [--project <id|name>] [--json]
+  agentiqa agent <connect --talk "<command with {message}>" --watch <[id=]path> [--watch ...] [--watch-mode <id>=<diff|content|hash> ...] [--name <name>] [--timeout <seconds>] | trust [--agent-config <path>] [--yes]> [--json]
   agentiqa plan <list | get <id> | save --file <path> | delete <id> --yes> [--if-exists] [--json]
   agentiqa runs <get <plan-id | run-id | run-url> | wait <run-id | run-url>> [--limit <n>] [--timeout <sec>] [--steps] [--json]
   agentiqa labels <list | create <name> | update <id> | delete <id>> [--name <name>] [--color <#rrggbb>] [--json]
-  agentiqa review <--head <sha> --batch <id[,id]> | --head <sha> --dry-run [--since <sha>] [--plans-file <plans.json>] | --evidence <bundle.json> --dry-run | collect --head <sha> --batch <id[,id]> --out <file> | check [--batch <id|latest>] [--head <sha>] | list | show <proposalId> | issues | issue <issueId> | approve <proposalId> --revision <n> [--accept-weakening] | reject <proposalId> | trace <trace.json|->> [--json]
+  agentiqa review <--head <sha> --batch <id[,id]> | --head <sha> --dry-run [--since <sha>] [--plans-file <plans.json>] | --evidence <bundle.json> --dry-run | collect --head <sha> --batch <id[,id]> --out <file> | check [--batch <id|latest>] [--head <sha>] | list | show <proposalId> | issues | issue <issueId> | approve <proposalId> --revision <n> [--accept-weakening] | reject <proposalId> | trace <trace.json|-> | add-tests [--max <n> | --proposal <id>] [--post] [--allow-project-writes]> [--json]
   agentiqa login [--api-url <url>] [--no-browser]
   agentiqa logout
   agentiqa whoami
 
 Commands:
-  explore  Test a web app with an AI agent
+  explore  Test a web app with an AI agent (not available for agent projects)
   run      Execute saved test plans
   project  Manage projects, project files, memory, personal credentials, and shared credential pools
+  agent    Connect an agent on this machine as a new agent project (needs `agentiqa login`), or approve its local config
   plan     List, show, save (create/edit), or delete test plans
   runs     Read run verdicts/history for a saved plan, inspect a specific run, or wait for a run to finish
   labels   List, create, rename, or delete the project's labels
-  review   Review a CI batch against the code that changed: propose test updates, flag regressions
+  review   Review a batch of runs and flag possible regressions
   login    Authenticate with Agentiqa (opens browser)
   logout   Remove stored credentials
   whoami   Show the current authenticated user
@@ -60,7 +62,8 @@ Explore flags:
 Run flags:
   --url <url>                Target URL (required with --plan; deprecated in project mode).
   --plan <path>              Path to a local test plan JSON. Omit it to run the saved plans
-                             of a project instead.
+                             of a project instead. Not for an agent project, which runs
+                             saved plans only.
   --project <id|name>        Project whose saved plans to run — an exact id, or a unique
                              case-insensitive name. Overrides AGENTIQA_PROJECT_ID and the
                              project remembered by `agentiqa project use`. Ignored (and
@@ -73,6 +76,8 @@ Run flags:
   --label-id <id>            Alias for --label-ids. (deprecated)
   --mode <sequential|parallel>
                              Execution order for the selected plans (default: sequential).
+                             An agent project runs its plans one at a time and refuses
+                             parallel.
   --artifacts-dir <path>     Directory for run artifacts (default: a temp directory).
   --no-artifacts             Don't save video/frame artifacts.
   --share                    DEPRECATED no-op, accepted so existing CI invocations keep
@@ -88,6 +93,11 @@ Run flags:
                              or BYOK-on-embedded (a self-provided GEMINI_API_KEY /
                              non-Google COORDINATOR_MODEL). Ignored when --engine <url> is
                              given.
+  --agent-config <path>      Today an agent project runs only on the embedded engine, on the
+                             machine where the agent lives (an explicit --engine is
+                             refused), with the approved config at .agentiqa/agent.json in
+                             the current directory; its runs are saved to the project. Use
+                             this flag for a config kept elsewhere.
 
 Project flags:
   --text <text>              Memory add/update text. Memory verbs: list, add, update <id>,
@@ -178,6 +188,42 @@ Project flags:
                              carry a stable `error.code`, plus `existing` on a name conflict
                              and `candidates` on an unmatched selector.
 
+Agent flags:
+  --talk <command>           `agent connect` (required): the command that gives the agent a
+                             task. The task is passed as data, in the one argument that
+                             carries {message} (never the program itself), or on stdin when
+                             no argument does. No shell runs it; what the program does with
+                             that data is your adapter’s responsibility. For a command that
+                             begins with --, write --talk="...". The command stays on this
+                             machine.
+  --watch <[id=]path>        `agent connect` (at least one): a file or directory the agent
+                             writes to, relative to the current directory. Prefix it with
+                             id= to name it; otherwise the id comes from the path’s last
+                             segment. Paths stay on this machine; only the ids and modes are
+                             published to the project. (repeatable)
+  --watch-mode <id>=<diff|content|hash>
+                             `agent connect`: what of a watched place leaves this machine.
+                             diff (default): the changed lines of text files. content: the
+                             current text of the files in that place. hash: file names,
+                             sizes and hashes, never file contents; use it for any place
+                             that holds real data. The agent’s reply (what the command
+                             prints) is uploaded as a quotation whatever the mode.
+                             (repeatable)
+  --name <name>              `agent connect`: the project name (default: the current
+                             directory’s name).
+  --timeout <seconds>        `agent connect`: seconds one task may run (default 300, at most
+                             6 hours).
+  --agent-config <path>      `agent trust`: the config to approve (default:
+                             .agentiqa/agent.json in the current directory).
+  --yes                      `agent trust`: approve without the terminal review; prints
+                             neither the arguments of the command nor the paths; it warns in
+                             one line when the program cannot be found. Required when there
+                             is no terminal, and with --json.
+  --json                     Emit the standard JSON envelope on stdout: `project` + `config`
+                             + `watches` + `watchModes` + `gitignored` +
+                             `descriptorPublished` + `notice` (connect) / `approved` +
+                             `projectId` + `descriptorPublished` (trust).
+
 Plan flags:
   --project <id|name>        Project to operate in — an exact id, or a unique
                              case-insensitive name. Overrides AGENTIQA_PROJECT_ID and the
@@ -193,7 +239,9 @@ Plan flags:
                              a bare plan object or the `{ plan }` envelope `plan get --json`
                              emits; use `-` to read from stdin (so `plan get --json | plan
                              save --file -` round-trips). Field values are sent as-is — the
-                             server owns all save normalization.
+                             server owns all save normalization. This is how a plan for an
+                             agent project is made: write the JSON, bind each check to a
+                             watched place with `watchId`, and save it here.
   --yes                      Confirm `plan delete <id>`. Required to delete a saved test
                              plan.
   --if-exists                With `plan delete <id> --yes`: succeed with `found: false`
@@ -353,6 +401,42 @@ Review flags:
   --price <in>/<out>         `review trace`: also print the dollars of each model pass at
                              this price, in USD per million input and output tokens (e.g.
                              2/10). Without it the trace shows tokens only.
+  --allow-project-writes     `review add-tests`: run its sessions even when the engine does
+                             not confirm that they keep their writes out of the project (for
+                             a mirror or a project of your own). Every session asks the
+                             engine to write only its trial run to the project: no issue,
+                             journal entry, app map, memory or stored browser profile.
+                             Without this flag a session the engine did not confirm is
+                             removed before anything is sent to it, and its card ends
+                             skipped (`project_writes_not_confirmed`). Either way a session
+                             can change data in the tested app.
+  --max <n>                  `review add-tests`: work on at most this many cards (default
+                             1): the open Add test cards that hold no written plan, newest
+                             first. `review add-tests` is not available for agent projects.
+  --proposal <id>            `review add-tests`: work on this one card instead of the
+                             newest. It must be an open Add test card that holds no written
+                             plan (else exit 2).
+  --author-minutes <n>       `review add-tests`: the minutes the agent may take to write one
+                             test (default 25). A session still writing then is stopped and
+                             the card is skipped.
+  --run-minutes <n>          `review add-tests`: the minutes the one trial run of a written
+                             test may take (default 30). A run still going then is stopped
+                             and the card is skipped.
+  --budget-minutes <n>       `review add-tests`: the minutes the whole command may take. A
+                             card is not started when writing and running it
+                             (--author-minutes + --run-minutes) could not finish within
+                             them.
+  --post                     `review add-tests`: re-post a card whose test was written,
+                             passed the plan gate and passed its one run, with the plan and
+                             that run. Without it (shadow, the default) nothing is posted:
+                             the result goes to stdout, --trace and the job summary only. A
+                             card that ends any other way is never posted.
+  --trace <file>             `review add-tests`: write what became of each card to this
+                             local file (JSON): the brief, the authoring outcome, the
+                             written plan, the gate result, the run and its step statuses,
+                             and the seconds of each stage. It holds no credential or token,
+                             no typed value, and no text of a step that signs in. Written
+                             after every card.
   --json                     Emit the standard JSON envelope on stdout: `review` + `counts`
                              + `proposals` + `regressions` + `writes`, plus `prIntent` (the
                              pull-request lookup counts) with GITHUB_TOKEN (review) /
@@ -365,9 +449,16 @@ Review flags:
                              `suspectedCommits` + `expected` + `seen` + `missing` (issue:
                              one of them in full; a plan or run that is gone is null and
                              named in `missing`) / `proposal` + `plan` (approve) /
-                             `proposal` (reject) / `source` + `trace` (trace). approve and
-                             reject refuse AGENTIQA_SERVICE_KEY with
-                             `service_key_cannot_approve` (exit 2) before any request.
+                             `proposal` (reject) / `source` + `trace` (trace) / `mode`
+                             (shadow or post) + `counts` (cards, authored, gateOk, passed,
+                             posted, shadow, skipped) + `cards` (add-tests: one per card
+                             with `proposalId`, `title`, `authored` { outcome, steps,
+                             seconds }, `gate` { ok, refusals, warnings }, `run` { outcome,
+                             status, seconds, runId, runUrl, notVerified }, `end` (posted,
+                             shadow or skipped), `reason`, `detail`, `newPlanId` and `post`
+                             { result, newPlanRefused }). approve and reject refuse
+                             AGENTIQA_SERVICE_KEY with `service_key_cannot_approve` (exit 2)
+                             before any request.
 
 Login flags:
   --api-url <url>            Control-plane to authenticate against, e.g.
@@ -391,7 +482,9 @@ Common flags:
                              only a fallback). No separate engine token is needed either
                              way: the short-lived engine credential is minted automatically
                              from AGENTIQA_SERVICE_KEY, or from your `agentiqa login`
-                             session when no service key is set.
+                             session when no service key is set. Today an agent project runs
+                             only on the embedded engine on the machine where the agent
+                             lives, and refuses --engine.
   --help                     Show this help and exit.
   --version                  Print the CLI version and exit.
 
@@ -430,7 +523,7 @@ Environment variables:
                              the managed key of your login, and `review --evidence` requires
                              it.
   AGENTIQA_REVIEW_MODEL      Gemini model id for `agentiqa review` (default:
-                             gemini-4-argon). Review calls think as little as the model
+                             gemini-4-hydrogen). Review calls think as little as the model
                              allows (budget 0 first).
   GITHUB_TOKEN               Optional for `agentiqa review --batch`: a read-only GitHub
                              token (pull-requests: read; contents: read on a private

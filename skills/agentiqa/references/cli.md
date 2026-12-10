@@ -52,6 +52,30 @@ the account. `--embedded` opts out to the local in-process engine; pass `--engin
 only when self-hosting the engine itself. See **Environments** below for
 `AGENTIQA_API_URL`.
 
+On an **agent project**, today `run` uses only the embedded engine on this machine, with
+the approved `.agentiqa/agent.json` in the current directory (`--agent-config <path>`
+for one kept elsewhere), and its runs persist to the project. `--engine`,
+`--mode parallel` and `--plan <file>` exit 2. See **agent** below.
+
+## agent — connect an agent project
+
+```
+agentiqa agent connect --talk "<command with {message}>" --watch <[id=]path> [--watch ...] [--watch-mode <id>=<diff|content|hash> ...] [--name <name>] [--timeout <seconds>] [--json]
+agentiqa agent trust [--agent-config <path>] [--yes] [--json]
+```
+
+- `agent connect` — needs `agentiqa login` (a service key is refused). Creates a NEW
+  agent project, writes `.agentiqa/agent.json` here (git-ignored), approves it on
+  this machine and publishes the watch ids and modes (never the command or paths).
+  `--talk` gets the task as data in the one argument holding `{message}`, or on
+  stdin; no shell. `--watch` repeats; `--watch-mode <id>=hash` keeps only names,
+  sizes and hashes. `--timeout` is seconds per task (default 300, at most 6 hours).
+- `agent trust` — approves an existing config on this machine after a change to it
+  or to a file its command names. On a terminal it shows what it runs and asks;
+  `--yes` approves without the review (required with `--json` or without a terminal).
+- Both are the user's to run: never connect or trust an agent on your own.
+- Full guide (watch modes, limits): `https://docs.agentiqa.com/docs/guides/agent-projects.md`.
+
 ## project — create, switch, inspect
 
 ```

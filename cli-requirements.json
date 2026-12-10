@@ -9,12 +9,12 @@
     "lands on the npm `latest` dist-tag,",
     "and refresh fixtures/cli-help.txt from that build in the same commit."
   ],
-  "minCliVersion": "1.1.128",
+  "minCliVersion": "1.1.145",
   "minCliVersionPlaceholder": false,
-  "minCliVersionReason": "Released 2026-11-17 as agentiqa@1.1.128 (npm latest). Adds `review issues` and `review issue <issueId>` (the issues AI Quality Manager files, readable by an agent), which the agentiqa skill now documents in SKILL.md, references/review.md and references/cli.md.",
+  "minCliVersionReason": "agentiqa@1.1.145 (npm latest, released 2026-12-09): first clean release with `agentiqa agent connect` / `agentiqa agent trust` (agent projects), which the agentiqa skill now documents in SKILL.md (Agent projects (no explore)).",
   "helpSnapshot": {
     "path": "fixtures/cli-help.txt",
-    "source": "Published agentiqa@1.1.128 --help (Agentiqa/agentiqa hotfix #4082, merge 9fb435b07).",
+    "source": "Published agentiqa@1.1.145 --help (npx -y agentiqa@1.1.145 --help).",
     "refreshWith": "agentiqa --help > fixtures/cli-help.txt 2>&1"
   }
 }

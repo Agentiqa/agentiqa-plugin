@@ -1,6 +1,6 @@
 ---
 name: agentiqa
-description: "Use Agentiqa — an AI QA agent that tests web apps in a real browser — from any of its four surfaces: the CLI (agentiqa explore / agentiqa run), the web app, the desktop app, or the GitHub Action. Load this when the user wants to QA/test a web app with Agentiqa, create or switch an Agentiqa project, run an Agentiqa test plan locally or unattended, wire Agentiqa into a GitHub Actions workflow, mint a CLI service key, parse the machine-readable JSON result envelope / exit codes, or go through AI Quality Manager's review suggestions (Update test? / Possible bug / Add test?) and approve or reject them with the user. Triggers on 'agentiqa', 'agentiqa explore', 'agentiqa run', 'test my app with Agentiqa', 'create an agentiqa project', 'agentiqa project', 'which agentiqa project am I in', 'switch agentiqa project', 'run Agentiqa unattended', 'agentiqa github action', 'agentiqa service key', 'parse the agentiqa result', 'agentiqa review', 'AI Quality Manager', 'update test?', 'possible bug card', 'review instructions'."
+description: "Use Agentiqa — an AI QA agent that tests web apps in a real browser — from any of its four surfaces: the CLI (agentiqa explore / agentiqa run), the web app, the desktop app, or the GitHub Action; it can also test an agent that has no web page (an agent project, from the CLI only). Load this when the user wants to QA/test a web app with Agentiqa, create or switch an Agentiqa project, run an Agentiqa test plan locally or unattended, wire Agentiqa into a GitHub Actions workflow, mint a CLI service key, parse the machine-readable JSON result envelope / exit codes, or go through AI Quality Manager's review suggestions (Update test? / Possible bug / Add test?) and approve or reject them with the user. Triggers on 'agentiqa', 'agentiqa explore', 'agentiqa run', 'test my app with Agentiqa', 'create an agentiqa project', 'agentiqa project', 'which agentiqa project am I in', 'switch agentiqa project', 'run Agentiqa unattended', 'agentiqa github action', 'agentiqa service key', 'parse the agentiqa result', 'agentiqa review', 'AI Quality Manager', 'update test?', 'possible bug card', 'review instructions', 'agent project', 'agentiqa agent connect', 'test my agent with Agentiqa'."
 ---
 
 # Agentiqa — using the AI QA agent
@@ -9,6 +9,8 @@ Agentiqa is an AI-powered testing platform for **web apps**. An LLM agent drives
 real browser, discovers what matters, executes test plans, and reports bugs with
 screenshots and repro steps. It runs on four surfaces that all drive the same
 agent: the **CLI**, the **web app**, the **desktop app**, and a **GitHub Action**.
+It can also test an agent that has no web page: an **agent project**, which today
+runs from the CLI only (see **Agent projects** below).
 
 This skill teaches an agent (you) how to drive Agentiqa correctly. It is
 progressive-disclosure: the essentials are here; open a bundled reference file for
@@ -199,7 +201,8 @@ runs land in that project.
 `matchType`, and `grounding`. You curate title, labels, step text, and ordering —
 never those typed fields. When a criterion's _meaning_ must change, re-explore; do
 not rewrite the assertion by hand. On edit, omitted top-level fields are preserved
-from the stored plan; `steps` is always taken from your JSON.
+from the stored plan; `steps` is always taken from your JSON. An agent project has no
+explore, so its plans are written by you: see **Agent projects** below.
 
 **Dynamic values: use a token, never ask Agentiqa's agent to invent one.** When a step needs a value that must differ per run (a unique title, a search term that should match only this run's record, a fresh sign-up address), write a built-in token in the step text:
 
@@ -215,6 +218,39 @@ saved. Never make the user copy a whole plan between surfaces.
 
 Exit codes for these verbs: branch on the process exit code, not log text — see
 `references/exit-codes.md` (`run` adds `1` for a real failing verdict).
+
+## Agent projects (no explore)
+
+An agent project tests an agent with no web page: a command that takes a task and
+writes files. **Recognise one** by `project.targetType: "agent"` in
+`agentiqa project get <id> --json`, by a `.agentiqa/agent.json` in the agent's
+directory, or by `explore` / `review add-tests` exiting 2 with
+`agent_target_unsupported`. It is created with `agentiqa agent connect` (needs
+`agentiqa login`) and its config approved with `agentiqa agent trust`; never run
+either without the user asking. Guide: `https://docs.agentiqa.com/docs/guides/agent-projects.md`.
+
+There is **no explore, no Assistant chat and no `review add-tests`** for it, so you
+write the plan JSON yourself, with the user:
+
+- `title` and `steps`. An `action` step's `text` is a task the run gives the agent.
+  A `verify` step gives no task; it has `criteria`, each
+  `{ "check": "<sentence>", "strict": true }`.
+- To bind a check to a watched place, add `"watchId": "<id>"` (the ids are in
+  `.agentiqa/agent.json` and in the project's settings). The binding is the user's
+  choice, like `strict`: propose it, never decide it. Propose one for every check: an
+  unbound check may not be confirmable on an agent project. `expectedValue`,
+  `matchType` and `grounding` stay engine-owned: never write them.
+- Present the plan and **wait for the user's explicit approval** of that exact plan,
+  as in the loop above. Then save it: `agentiqa plan save --file <path> --project <id> --json`
+  (or `--file -` from stdin), and report the `plan.id` and every `lintWarnings` entry.
+- Run it **in the directory that holds `.agentiqa/agent.json`**, on that machine:
+  `agentiqa run --project <id> --plan-id <tp_…> --json`. Today it runs only on the
+  embedded engine there: never pass `--engine` or `--mode parallel` (both exit 2);
+  today the GitHub Action and the hosted engine do not run it. A config that changed since its
+  approval exits 2 `agent_config_not_approved`: tell the user to run
+  `agentiqa agent trust`; do not run it for them.
+- A check marked **not confirmed** had no readable observation behind its grade, even
+  when the run passed: say so when you report the result.
 
 ## Labels
 

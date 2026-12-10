@@ -1,8 +1,8 @@
 {
   "name": "agentiqa",
   "displayName": "Agentiqa",
-  "description": "Agentiqa for your coding agent: test what it builds before you ship. Free with Community Edition.",
-  "version": "0.2.1",
+  "description": "Agentiqa for VS Code: an AI agent tests your web app like a real user and reports bugs with steps to reproduce. Free with Community Edition.",
+  "version": "0.2.2",
   "publisher": "agentiqa",
   "icon": "assets/logo.png",
   "repository": {

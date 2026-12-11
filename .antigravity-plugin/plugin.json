@@ -3,7 +3,7 @@
   "name": "agentiqa",
   "displayName": "Agentiqa",
   "version": "0.2.2",
-  "description": "Agentiqa plugin for Claude Code, Cursor and Codex: an AI agent tests your web app like a real user, API calls included. Free with Community Edition.",
+  "description": "Test your agents for safety and quality: check files your agent wrote, test web apps your coding agent builds. Free with Community Edition.",
   "logo": "assets/logo-square.png",
   "suggestedPrompts": [
     "Test the signup flow on http://localhost:3000 for bugs",

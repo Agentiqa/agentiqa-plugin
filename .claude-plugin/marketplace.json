@@ -11,7 +11,7 @@
     {
       "name": "agentiqa",
       "source": "./",
-      "description": "Agentiqa for your coding agent: test what it builds before you ship. Free with Community Edition."
+      "description": "Test your agents for safety and quality: check files your agent wrote, test web apps your coding agent builds. Free with Community Edition."
     }
   ]
 }

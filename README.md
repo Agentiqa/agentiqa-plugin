@@ -1,6 +1,6 @@
 # Agentiqa CLI Plugin
 
-Agentiqa for your coding agent: test what it builds before you ship. Free with Community Edition.
+Test your agents for safety and quality: check files your agent wrote, test web apps your coding agent builds. Free with Community Edition.
 
 Agentiqa is an AI Quality System for production AI agents and web apps. This plugin brings the Agentiqa CLI into Claude Code, Cursor and Codex: an AI agent tests your web app like a real user, can call your API endpoints with the same login session, and reports bugs with reproduction steps, screenshots, and video when ffmpeg is available. Save the checks that matter as test plans and re-run them before each release. It can also test an agent you built: give the agent a task, then check the files and folders it wrote.
 

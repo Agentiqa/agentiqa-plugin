@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # HERMETICITY SHIM for the eval suite. Reached as `npx`, `npm`, `pnpm`, `yarn`,
-# `bunx`, `corepack`, `curl` and `wget` (symlinks to this file) because
-# `evals/run.sh` puts this directory first on PATH.
+# `bunx`, `corepack`, `curl` and `wget` (one-line wrappers that source this file,
+# so `$0` keeps the tool name) because `evals/run.sh` puts this directory first
+# on PATH.
 #
 # Why it exists: during a headless eval run the agent under test bypassed the
 # recording stub entirely by typing `npx -y agentiqa@latest project list --json`.

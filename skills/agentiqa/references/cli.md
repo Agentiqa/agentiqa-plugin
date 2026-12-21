@@ -74,7 +74,7 @@ agentiqa agent trust [--agent-config <path>] [--yes] [--json]
   or to a file its command names. On a terminal it shows what it runs and asks;
   `--yes` approves without the review (required with `--json` or without a terminal).
 - Both are the user's to run: never connect or trust an agent on your own.
-- Full guide (watch modes, limits): `https://docs.agentiqa.com/docs/guides/agent-projects.md`.
+- Full guide (CI, watch modes, limits): `https://docs.agentiqa.com/docs/guides/agent-projects.md`.
 
 ## project — create, switch, inspect
 

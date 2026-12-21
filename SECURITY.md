@@ -13,7 +13,7 @@ Security fixes go into the latest published version only. Older versions don't g
 
 | Package | Latest version |
 | --- | --- |
-| Claude Code plugin (`.claude-plugin/plugin.json`) | 0.11.0 |
+| Claude Code plugin (`.claude-plugin/plugin.json`) | 0.11.1 |
 | Codex plugin (`.codex-plugin/plugin.json`) | 0.2.2 |
 | Cursor plugin (`.cursor-plugin/plugin.json`) | 0.2.2 |
 | Antigravity plugin (`.antigravity-plugin/plugin.json`) | 0.2.2 |

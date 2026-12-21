@@ -1,0 +1,5 @@
+{
+  "name": "agentiqa",
+  "version": "0.11.0",
+  "description": "AI agent testing for safety and quality. Give an agent you built a task from the CLI, then check what changed in the files and folders you name. Also tests web apps. Free: 20 runs a month."
+}

@@ -16,6 +16,7 @@
     "displayName": "Agentiqa",
     "shortDescription": "AI testing agent that finds bugs in your web app and its API calls by using it like a real user",
     "category": "Testing",
-    "logo": "./assets/logo.svg"
+    "logo": "./assets/logo.svg",
+    "composerIcon": "./assets/logo.svg"
   }
 }

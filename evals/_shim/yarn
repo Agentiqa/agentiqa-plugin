@@ -1,1 +1,3 @@
-_guard
+#!/usr/bin/env bash
+# Hermeticity shim: sourced, so _guard sees this file as $0 and dispatches on its name.
+. "$(dirname -- "$0")/_guard"

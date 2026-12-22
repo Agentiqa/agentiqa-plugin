@@ -1,7 +1,7 @@
 {
   "name": "agentiqa",
   "description": "Test your agents for safety and quality: check files your agent wrote, test web apps your coding agent builds. Free with Community Edition.",
-  "version": "0.11.2",
+  "version": "0.12.0",
   "author": {
     "name": "Agentiqa",
     "email": "a@agentiqa.com"

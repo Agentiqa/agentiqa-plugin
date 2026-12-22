@@ -37,7 +37,11 @@ every document carries `"schemaVersion": 1` at the top level.
 - An entry for an agent project's run also carries `warningSteps` and
   `unconfirmedChecks`: integers, 0 when none, counting the steps that ended
   `warning` and the checks that are not confirmed. They are omitted on web runs and
-  when no verdict reached the CLI. They never change `outcome` or `exitCode`.
+  when no verdict reached the CLI. They never change `outcome` or `exitCode`, unless
+  the run was started with `--require-confirmed`: a run that ended passed with a check
+  not confirmed, or whose plan has no check, then has `"outcome": "needs_review"`,
+  `"exitCode": 3`, `"code": "checks_not_confirmed"` and `"runStatus": "passed"` (what
+  the stored run says), and the top-level `outcome` is `"needs-review"`.
 - When artifacts are captured, an entry may also carry `runUrl`, `videoUrl`,
   `videoPath`, and `artifactDir`. Each is present **only** when available
   (omitted, never `null`).

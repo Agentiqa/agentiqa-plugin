@@ -55,7 +55,16 @@ only when self-hosting the engine itself. See **Environments** below for
 On an **agent project**, today `run` uses only the embedded engine on this machine, with
 the approved `.agentiqa/agent.json` in the current directory (`--agent-config <path>`
 for one kept elsewhere), and its runs persist to the project. `--engine`,
-`--mode parallel` and `--plan <file>` exit 2. See **agent** below.
+`--mode parallel` and `--plan <file>` exit 2. See **agent** below. Agent projects
+only, refused with exit 2 for any other:
+
+- `--repeat <n>` (1 to 20) — run each plan up to n times. With `--pass-rate <r>`
+  (greater than 0, at most 1; every repetition must pass by default) the plan
+  passes when that share of its repetitions passes.
+- `--require-confirmed` — a run counts as passed only when an observation confirmed
+  every one of its checks. A run that ended passed with a check not confirmed, or
+  whose plan has no check, is `needs_review` (exit 3) in this invocation; the run is
+  stored as it was graded. Use it for a gate.
 
 ## agent — connect an agent project
 

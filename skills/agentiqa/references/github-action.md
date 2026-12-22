@@ -23,6 +23,33 @@ managed LLM, so the runner needs no Chromium and no LLM key — just the
 - `plan-id: tplan_…` (one plan) or `label-ids: a,b` (by label); else all plans.
 - `fail-on: plan-failure` (default) | `never` (report-only) | `any` (release gate).
 
+## Agent projects
+
+A project that tests an agent with no web page runs on the runner, where the agent
+is, not on Agentiqa Cloud. Set `agent-config` to the path of the agent's config (a
+committed copy of its git-ignored `.agentiqa/agent.json`, or one an earlier step
+writes); an earlier step must install the agent, and the job's `env` carries what
+it needs:
+
+```yaml
+- uses: agentiqa/qa-action@v1
+  with:
+    service-key: ${{ secrets.AGENTIQA_SERVICE_KEY }}
+    agent-config: ci/agent.json
+    repeat: 5
+    pass-rate: 0.8
+    require-confirmed: true
+```
+
+The Action approves the config on the runner (`agentiqa agent trust --yes`; set
+`agent-trust: false` where a person approved it) and runs the plans one at a time.
+`repeat` / `pass-rate` are `--repeat` / `--pass-rate`. `require-confirmed: true` is
+`--require-confirmed`: a run that passed with a check not confirmed is outcome
+`needs-review`, which fails the job under the default `fail-on`. `engine-url` and
+`mode: parallel` are config errors with `agent-config`, and `review: true` is
+skipped (the QA review does not read agent projects yet). Without `agent-config`
+an agent project's key ends in `config-error` (`agent_target_unsupported`).
+
 ## QA review after the run
 
 `review: true` plus `deployed-sha` (the commit deployed where the plans ran) has QA

@@ -246,11 +246,14 @@ write the plan JSON yourself, with the user:
 - Run it **in the directory that holds `.agentiqa/agent.json`**, on that machine:
   `agentiqa run --project <id> --plan-id <tp_…> --json`. Today it runs only on the
   embedded engine there: never pass `--engine` or `--mode parallel` (both exit 2);
-  today the GitHub Action and the hosted engine do not run it. A config that changed since its
+  the hosted engine does not run it. In CI the GitHub Action runs it on its runner
+  when `agent-config` is set (see `references/github-action.md`). A config that changed since its
   approval exits 2 `agent_config_not_approved`: tell the user to run
   `agentiqa agent trust`; do not run it for them.
 - A check marked **not confirmed** had no readable observation behind its grade, even
-  when the run passed: say so when you report the result.
+  when the run passed: say so when you report the result. For a gate, add
+  `--require-confirmed`: a run that passed with a check not confirmed, or whose plan
+  has no check, is then `needs_review` (exit 3, `code: "checks_not_confirmed"`).
 
 ## Labels
 
